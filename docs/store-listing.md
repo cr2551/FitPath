@@ -16,9 +16,9 @@ release build with realistic sample data (never real personal data).
 
 ## Short description (80 chars max)
 
-> Track food, macros, workouts and weight. No account; your data stays on you.
+> Track food, recipes, workouts and weight. No account; data stays on your phone.
 
-(75 characters.)
+(79 characters.)
 
 ## Full description (4,000 chars max)
 
@@ -30,15 +30,23 @@ release build with realistic sample data (never real personal data).
 >   packaged products in Open Food Facts.
 > - See calories against your goal, split into protein, carbs and fat.
 > - Create your own foods with the values from the label.
+> - Build recipes from ingredients, log a serving and see recipe ideas ranked
+>   against the calories and macros left in your day.
+> - Explore bundled recipes and ingredient substitutions, with nutrition
+>   shown as an estimate.
 >
 > **Workouts**
 > - Log exercises, sets, reps and weight as you train.
 > - Pick from about 80 common exercises or add your own.
 > - Compare your best sets with last time.
+> - Review personal records, workout streaks and estimated strength trends.
 >
 > **Weight and progress**
 > - Log your weight and follow the trend toward your target.
 > - Charts for weight, calories and workouts over 7 days to all time.
+> - Compare your food, workouts and weight with the previous week.
+> - Try a what-if calculator to see an estimated weight trend for a daily
+>   calorie intake; actual results may differ.
 >
 > **Your dashboard**
 > - Choose the cards you want on Home and put them in your order.
@@ -53,7 +61,9 @@ release build with realistic sample data (never real personal data).
 > doctor or dietitian before major changes to your diet or training.
 >
 > Food data from Open Food Facts (openfoodfacts.org), available under the
-> Open Database License.
+> Open Database License. Bundled recipe data is adapted from UniTools
+> (theunitools.com), and substitution data from Wikibooks Cookbook
+> contributors; both adaptations are CC BY-SA 4.0.
 
 ## Graphics checklist
 
@@ -67,16 +77,17 @@ release build with realistic sample data (never real personal data).
 
 1. **Home**: calories ring on track, quick actions, weight card.
 2. **Nutrition day**: a full day with all four meals.
-3. **Food search**: local and Open Food Facts results.
-4. **Active workout**: an exercise with completed sets.
-5. **Progress, Weight**: 90-day chart trending toward the target.
-6. **Dashboard edit mode**: cards being reordered.
-7. **Profile**: estimates card and settings.
+3. **Recipe ideas**: ranked suggestions and remaining calories.
+4. **Recipe builder**: ingredients, servings and estimated nutrition.
+5. **Active workout**: an exercise with completed sets.
+6. **Exercise history**: personal records and estimated strength chart.
+7. **Progress, Weight**: 90-day chart trending toward the target.
+8. **Weekly report**: food, training and weight compared with the prior week.
 
 Captions (optional overlay, Barlow Condensed, ink on white):
 "Calories and macros at a glance", "Log a meal in seconds",
-"Every set, every rep", "See the trend", "Your Home, your cards",
-"No account. Your data stays on your phone."
+"Recipes that fit your day", "Every set, every rep", "See the trend",
+"Your week in one view", "No account. Your data stays on your phone."
 
 ## Before submitting
 
