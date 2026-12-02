@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme.dart';
@@ -202,7 +203,7 @@ class WhatIfView extends StatelessWidget {
             ),
           )
         else
-          _ResultCard(result: d.result!),
+          _ResultCard(result: d.result!, weightUnit: d.weightUnit),
         const SizedBox(height: AppSpacing.xl),
         FilledButton(
           style: AppTheme.accentButton(context),
@@ -221,15 +222,23 @@ class WhatIfView extends StatelessWidget {
 }
 
 class _ResultCard extends StatelessWidget {
-  const _ResultCard({required this.result});
+  const _ResultCard({required this.result, required this.weightUnit});
 
   final WhatIfResult result;
+  final String weightUnit;
 
   @override
   Widget build(BuildContext context) {
     final c = context.fitColors;
     final t = context.textStyles;
     final r = result;
+    final date = DateFormat('d MMM y');
+    final first = r.projected.first;
+    final last = r.projected.last;
+    final chartLabel =
+        'Projected weight from ${ChartAxes.valueLabel(first.value)} $weightUnit '
+        'on ${date.format(first.at)} to ${ChartAxes.valueLabel(last.value)} '
+        '$weightUnit on ${date.format(last.at)}.';
     return SectionCard(
       header: CardHeader(
         title: 'Projected weight',
@@ -252,9 +261,7 @@ class _ResultCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Semantics(
-            label:
-                'Projected weight from ${ChartAxes.valueLabel(r.projected.first.value)} '
-                'to ${ChartAxes.valueLabel(r.projected.last.value)}',
+            label: chartLabel,
             child: ExcludeSemantics(
               child: ProjectionChart(
                 measured: r.measured,
