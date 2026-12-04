@@ -87,6 +87,22 @@ void main() {
     });
   });
 
+  group('parseHeightInches', () {
+    test('accepts feet and inches or total inches', () {
+      expect(Units.parseHeightInches("6'4"), 76);
+      expect(Units.parseHeightInches("6'2"), 74);
+      expect(Units.parseHeightInches('6′4.5″'), 76.5);
+      expect(Units.parseHeightInches('76,5'), 76.5);
+      expect(Units.parseHeightInches(' 5’11" '), 71);
+    });
+
+    test('rejects malformed or out-of-range inches components', () {
+      for (final bad in ["6'12", "6'4.5.2", "6'", "'4", 'six four']) {
+        expect(Units.parseHeightInches(bad), isNull, reason: bad);
+      }
+    });
+  });
+
   group('plausible ranges', () {
     test('boundaries are inclusive', () {
       expect(PlausibleRanges.ageYears.contains(13), isTrue);

@@ -17,6 +17,7 @@ class UnitNumberField extends StatefulWidget {
     this.decimals = 1,
     this.isRequired = true,
     this.hint,
+    this.allowFeetInches = false,
   });
 
   final String label;
@@ -32,6 +33,10 @@ class UnitNumberField extends StatefulWidget {
   final bool isRequired;
   final String? hint;
 
+  /// For imperial height, also accepts feet and inches such as `6'4`.
+  /// [onChanged] still receives total inches.
+  final bool allowFeetInches;
+
   @override
   State<UnitNumberField> createState() => _UnitNumberFieldState();
 }
@@ -45,7 +50,13 @@ class _UnitNumberFieldState extends State<UnitNumberField> {
   void initState() {
     super.initState();
     final v = widget.initialValue;
-    _controller = TextEditingController(text: v == null ? '' : _format(v));
+    _controller = TextEditingController(
+      text: v == null
+          ? ''
+          : widget.allowFeetInches
+          ? _formatFeetInches(v)
+          : _format(v),
+    );
   }
 
   @override
@@ -60,14 +71,26 @@ class _UnitNumberFieldState extends State<UnitNumberField> {
 
   String _bound(double v) => _format(v);
 
+  String _formatFeetInches(double totalInches) {
+    final height = Units.cmToFeetInches(
+      Units.inchesToCm(totalInches),
+      inchDecimals: widget.decimals,
+    );
+    return "${height.feet}'${_format(height.inches)}";
+  }
+
   void _onChanged(String text) {
     _touched = true;
-    final value = Units.parseDecimal(text);
+    final value = widget.allowFeetInches
+        ? Units.parseHeightInches(text)
+        : Units.parseDecimal(text);
     String? error;
     if (text.trim().isEmpty) {
       error = widget.isRequired ? 'Required' : null;
     } else if (value == null) {
-      error = 'Enter a number';
+      error = widget.allowFeetInches
+          ? "Enter height as 6'4 or inches"
+          : 'Enter a number';
     } else if (!widget.range.contains(value)) {
       error =
           'Enter a value between ${_bound(widget.range.min)} and '
@@ -82,18 +105,26 @@ class _UnitNumberFieldState extends State<UnitNumberField> {
     return TextField(
       controller: _controller,
       onChanged: _onChanged,
-      keyboardType: TextInputType.numberWithOptions(
-        decimal: widget.decimals > 0,
-      ),
+      keyboardType: widget.allowFeetInches
+          ? TextInputType.text
+          : TextInputType.numberWithOptions(decimal: widget.decimals > 0),
       inputFormatters: [
         FilteringTextInputFormatter.allow(
-          RegExp(widget.decimals > 0 ? r'[0-9.,]' : r'[0-9]'),
+          RegExp(
+            widget.allowFeetInches
+                ? r'''[0-9.,'’′"”″ ]'''
+                : widget.decimals > 0
+                ? r'[0-9.,]'
+                : r'[0-9]',
+          ),
         ),
       ],
       decoration: InputDecoration(
         labelText: widget.label,
-        hintText: widget.hint,
-        suffixText: widget.unit,
+        hintText:
+            widget.hint ??
+            (widget.allowFeetInches ? "e.g. 6'4 or 76 in" : null),
+        suffixText: widget.allowFeetInches ? null : widget.unit,
         errorText: _touched ? _error : null,
       ),
     );

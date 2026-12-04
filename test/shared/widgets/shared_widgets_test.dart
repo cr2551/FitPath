@@ -260,6 +260,35 @@ void main() {
     expect(find.text('Required'), findsOneWidget);
   });
 
+  testWidgets('imperial height accepts feet and inches', (tester) async {
+    final values = <double?>[];
+    await pump(
+      tester,
+      UnitNumberField(
+        label: 'Height',
+        unit: 'in',
+        range: const ValueRange(39.4, 98.4),
+        allowFeetInches: true,
+        initialValue: 76,
+        onChanged: values.add,
+      ),
+    );
+
+    expect(find.text("6'4"), findsOneWidget);
+    await tester.enterText(find.byType(TextField), "6'2");
+    await tester.pump();
+    expect(values.last, 74);
+
+    await tester.enterText(find.byType(TextField), "6'12");
+    await tester.pump();
+    expect(values.last, isNull);
+    expect(find.text("Enter height as 6'4 or inches"), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '76');
+    await tester.pump();
+    expect(values.last, 76);
+  });
+
   testWidgets('confirm dialog returns the choice', (tester) async {
     late BuildContext ctx;
     await pump(
