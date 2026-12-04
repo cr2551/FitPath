@@ -112,14 +112,22 @@ void main() {
 
       await tester.tap(find.text('IMPERIAL (LB, IN)'));
       await tester.pumpAndSettle();
-      expect(find.text('70.9'), findsOneWidget); // in
+      expect(find.text("5'10.9"), findsOneWidget); // feet and inches
       expect(find.text('176.4'), findsOneWidget); // lb
-      expect(find.text('in'), findsOneWidget);
       expect(find.text('lb'), findsOneWidget);
       var draft = container.read(onboardingControllerProvider);
       expect(draft.units, UnitSystem.imperial);
       expect(draft.heightCm, 180);
       expect(draft.weightKg, 80);
+
+      await tester.enterText(_field('Height'), "6'4");
+      await tester.pump();
+      draft = container.read(onboardingControllerProvider);
+      expect(draft.heightCm, closeTo(193.04, 0.001));
+
+      await tester.enterText(_field('Height'), "6'12");
+      await tester.pump();
+      expect(container.read(onboardingControllerProvider).heightCm, isNull);
 
       // Imperial input is stored in metric.
       await tester.enterText(_field('Current weight'), '200');

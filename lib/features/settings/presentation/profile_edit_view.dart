@@ -130,6 +130,7 @@ class ProfileEditView extends StatelessWidget {
           unit: d.heightUnit,
           range: d.heightRange,
           initialValue: d.height,
+          allowFeetInches: d.heightUnit == 'in',
           onChanged: cb.onHeight,
         ),
         gap,

@@ -35,6 +35,21 @@ abstract final class Units {
   static double feetInchesToCm(int feet, double inches) =>
       inchesToCm(feet * inchesPerFoot + inches);
 
+  /// Parses a height in total inches or feet and inches (for example,
+  /// `76`, `76.5`, `6'4` or `6′4.5″`). Returns total inches for storage conversion.
+  static double? parseHeightInches(String input) {
+    final feetInches = RegExp(
+      r'''^(\d+)\s*['’′]\s*(\d{1,2}(?:[.,]\d+)?)\s*["”″]?$''',
+    ).firstMatch(input.trim());
+    if (feetInches != null) {
+      final feet = int.parse(feetInches.group(1)!);
+      final inches = parseDecimal(feetInches.group(2)!)!;
+      if (inches >= inchesPerFoot) return null;
+      return feet * inchesPerFoot + inches;
+    }
+    return parseDecimal(input);
+  }
+
   static double gToOz(double g) => g / gPerOz;
   static double ozToG(double oz) => oz * gPerOz;
 

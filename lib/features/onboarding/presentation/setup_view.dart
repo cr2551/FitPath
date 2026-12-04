@@ -132,6 +132,7 @@ class SetupView extends StatelessWidget {
               unit: d.heightUnit,
               range: d.heightRange,
               initialValue: d.height,
+              allowFeetInches: d.units == UnitSystem.imperial,
               onChanged: cb.onHeight,
             ),
             gap,
